@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d35">
+  <meta name="description" content="Discover jobs across Kenya and get AI-powered CV matching with KaziMatch.">
+  <title>KaziMatch — Find work that fits</title>
+  <meta name="application-name" content="KaziMatch">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+:root{--navy:#101d35;--navy2:#1a2b49;--ink:#17243a;--muted:#6f7b8e;--line:#e7ebf1;--paper:#f6f8fb;--white:#fff;--teal:#17b89b;--teal-dark:#09977f;--mint:#e3f8f2;--gold:#f7c66b;--purple:#7968df;--red:#df656d;--shadow:0 12px 34px rgba(23,36,58,.07);--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:14px}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.hidden{display:none!important}.brand{display:inline-flex;align-items:center;gap:10px;color:var(--navy);font-family:Manrope,sans-serif;font-size:21px;font-weight:800;letter-spacing:-1px}.brand-accent{color:var(--teal)}.brand-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:var(--teal);color:#fff;font-size:19px;font-weight:800;box-shadow:0 6px 14px rgba(23,184,155,.22)}
+.auth-shell{min-height:100vh;display:grid;grid-template-columns:minmax(400px,1.05fr) minmax(420px,.95fr);background:#fff}.auth-brand{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:42px 8vw 34px 8vw;background:radial-gradient(circle at 85% 18%,rgba(23,184,155,.2),transparent 25%),linear-gradient(145deg,#101d35 0%,#1b3153 60%,#163e4c 100%);color:#fff}.auth-brand:before,.auth-brand:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.1);border-radius:50%;width:520px;height:520px;right:-200px;bottom:-220px}.auth-brand:after{width:360px;height:360px;right:-120px;bottom:-130px;border-color:rgba(23,184,155,.3)}.brand-light{color:white;position:relative;z-index:1}.auth-pitch{position:relative;z-index:1;margin:auto 0;max-width:560px;padding:70px 0}.eyebrow{font-size:10px;letter-spacing:1.6px;font-weight:800;color:var(--teal-dark)}.eyebrow-light{color:#7ce1ce;display:flex;align-items:center;gap:10px}.pulse-dot{width:7px;height:7px;border-radius:50%;background:#60d8bd;box-shadow:0 0 0 5px rgba(96,216,189,.12)}.auth-pitch h1{font-family:Manrope,sans-serif;font-size:clamp(45px,5vw,68px);line-height:1.07;letter-spacing:-3px;margin:26px 0 20px;font-weight:800}.auth-pitch h1 span{color:#62d6bd}.auth-pitch p{font-size:16px;line-height:1.8;color:rgba(255,255,255,.72);max-width:430px}.auth-proof-row{display:flex;gap:34px;margin-top:42px}.proof-item{display:flex;flex-direction:column;gap:5px}.proof-item strong{font-family:Manrope,sans-serif;font-size:22px}.proof-item span{font-size:11px;color:rgba(255,255,255,.55)}.auth-footer{position:relative;z-index:1;color:rgba(255,255,255,.48);font-size:11px}.auth-footer span{padding:0 5px}.auth-panel{display:grid;place-items:center;padding:45px 30px}.auth-panel-inner{width:min(100%,410px)}.mobile-brand{display:none}.auth-heading{margin-bottom:30px}.auth-heading h2{font:800 33px Manrope,sans-serif;letter-spacing:-1.3px;margin:10px 0 8px}.auth-heading p{margin:0;color:var(--muted);line-height:1.6}.auth-form{display:flex;flex-direction:column;gap:17px}.auth-form label,.form-field{display:flex;flex-direction:column;gap:8px;color:#354158;font-size:12px;font-weight:700}.auth-form input,.field-control,.auth-form select{width:100%;border:1px solid #dfe5ed;border-radius:10px;padding:13px 14px;background:#fff;outline:none;color:var(--ink);transition:.2s}.auth-form input:focus,.field-control:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(23,184,155,.1)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.checkline{flex-direction:row!important;align-items:flex-start;line-height:1.55;font-weight:500!important;color:var(--muted)!important}.checkline input{width:15px;height:15px;margin-top:2px;accent-color:var(--teal)}.checkline a{color:var(--teal-dark);font-weight:700;text-decoration:underline}.btn{border:0;border-radius:10px;padding:13px 18px;font-weight:800;display:inline-flex;justify-content:center;align-items:center;gap:12px;transition:transform .2s,background .2s;min-height:45px}.btn:hover{transform:translateY(-1px)}.btn-primary{background:var(--teal);color:#fff;box-shadow:0 7px 18px rgba(23,184,155,.2)}.btn-primary:hover{background:var(--teal-dark)}.btn-wide{width:100%}.btn span{font-size:18px;line-height:10px}.auth-divider{display:flex;align-items:center;gap:14px;color:#a0a9b6;font-size:10px;margin:24px 0}.auth-divider:before,.auth-divider:after{content:"";height:1px;background:var(--line);flex:1}.auth-switch{text-align:center;color:var(--muted);font-size:12px}.text-button{border:0;background:none;color:var(--teal-dark);font-weight:800;padding:0}.auth-note{display:flex;justify-content:center;align-items:center;gap:8px;color:#8b95a3;font-size:11px;margin-top:36px}.shield-icon{font-size:18px;color:var(--teal)}.config-warning{margin-top:20px;background:#fff5e8;border:1px solid #f2d4a8;border-radius:10px;padding:12px;color:#80551d;font-size:12px;line-height:1.55}
+.app-shell{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:250px;padding:27px 17px 18px;background:var(--navy);color:#fff;display:flex;flex-direction:column;z-index:30}.sidebar .brand{color:#fff;padding:0 9px 34px}.sidebar .brand-mark{background:var(--teal)}.workspace-label{font-size:9px;letter-spacing:1.5px;color:#71809b;font-weight:800;padding:0 12px;margin:4px 0 12px}.side-nav{display:flex;flex-direction:column;gap:4px}.nav-item{position:relative;width:100%;border:0;background:transparent;color:#aeb9cc;text-align:left;border-radius:10px;padding:12px 12px;display:flex;align-items:center;gap:12px;font-size:12px;font-weight:600;transition:.2s}.nav-item:hover{background:rgba(255,255,255,.06);color:#fff}.nav-item.active{background:rgba(23,184,155,.15);color:#70e0c9}.nav-ico{font-size:17px;width:19px;text-align:center;color:inherit}.nav-count{margin-left:auto;border-radius:20px;background:rgba(255,255,255,.1);padding:3px 7px;font-size:10px;color:#b9c4d5}.accent-count{background:rgba(23,184,155,.18);color:#69ddc6}.premium-mini{margin-left:auto;color:#eec779;font-size:8px;letter-spacing:1px;font-weight:900}.notification-count{margin-left:auto;background:#d95d69;color:#fff;min-width:17px;height:17px;border-radius:20px;display:grid;place-items:center;font-size:9px}.sidebar-separator{height:1px;background:rgba(255,255,255,.08);margin:19px 6px 22px}.sidebar-spacer{flex:1;min-height:22px}.sidebar-premium{position:relative;overflow:hidden;background:linear-gradient(145deg,#243957,#1b524f);border:1px solid rgba(107,221,198,.19);border-radius:15px;padding:17px;margin-bottom:17px}.premium-orbit{position:absolute;right:13px;top:8px;color:#f4d28b;font-size:30px;opacity:.9}.premium-tag{font-size:8px;font-weight:900;letter-spacing:1.4px;color:#78dcca}.sidebar-premium h3{font:800 17px/1.25 Manrope,sans-serif;margin:10px 0 8px}.sidebar-premium p{color:#b6c8d2;font-size:10px;line-height:1.5;margin:0 0 14px}.btn-premium{background:#f0c875;color:#382b18;font-size:11px;min-height:38px;padding:10px}.sidebar-user{display:flex;align-items:center;gap:9px;border-top:1px solid rgba(255,255,255,.1);padding:18px 5px 0}.avatar,.top-avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#d7f4ed;color:#127b6b;font-size:11px;font-weight:900;flex:none}.user-meta{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.user-meta strong{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.user-meta span{font-size:9px;color:#8c9ab1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.icon-btn{border:0;background:transparent;color:inherit}.signout-btn{font-size:17px;color:#8391a7;padding:5px}.mobile-close,.menu-toggle{display:none}
+.main-area{margin-left:250px;min-height:100vh}.topbar{height:76px;padding:0 42px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20}.topbar-left{display:flex;align-items:center;gap:13px}.topbar-kicker{font-size:8px;font-weight:900;letter-spacing:1.5px;color:#9aa5b4;margin-bottom:4px}.topbar-title{font:800 17px Manrope,sans-serif;color:var(--navy)}.topbar-actions{display:flex;align-items:center;gap:21px}.topbar-date{font-size:10px;color:#8b95a4}.notify-permission{font-size:17px;color:#8d9aab}.notification-bell{position:relative;border:0;background:transparent;color:#5b687b;font-size:18px}.bell-dot{position:absolute;right:0;top:0;width:7px;height:7px;background:var(--red);border-radius:50%;border:1px solid white}.top-avatar{width:31px;height:31px}.content-wrap{max-width:1500px;margin:0 auto;padding:32px 42px 20px}.page-footer{display:flex;justify-content:space-between;gap:15px;align-items:center;color:#98a2b0;font-size:9px;padding:35px 0 10px}.page-footer a{color:#728093;text-decoration:underline}
+.welcome-row{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:25px}.welcome-row h1,.page-heading h1{font:800 27px Manrope,sans-serif;letter-spacing:-1px;margin:7px 0 6px;color:var(--navy)}.welcome-row p,.page-heading p{color:var(--muted);margin:0;font-size:12px}.eyebrow-small{color:var(--teal-dark);font-size:9px;font-weight:900;letter-spacing:1.4px}.welcome-actions{display:flex;gap:9px;flex-wrap:wrap}.btn-outline{border:1px solid #dce3eb;background:#fff;color:#42516a;box-shadow:none}.btn-outline:hover{border-color:#9bcfc4}.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}.stat-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px 18px;box-shadow:0 4px 14px rgba(27,44,69,.025)}.stat-top{display:flex;justify-content:space-between;align-items:center;color:#7e8a9a;font-size:10px}.stat-ico{width:29px;height:29px;display:grid;place-items:center;background:#e9f8f4;color:#0a9d83;border-radius:9px;font-size:16px}.stat-value{font:800 24px Manrope,sans-serif;letter-spacing:-1px;margin:13px 0 3px;color:#172740}.stat-caption{font-size:9px;color:#99a3b1}.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.85fr);gap:17px}.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 4px 14px rgba(27,44,69,.025);min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:17px}.panel-head h2{font:800 14px Manrope,sans-serif;margin:0;color:var(--navy)}.panel-head p{font-size:10px;color:#8d98a7;margin:5px 0 0}.inline-link{border:0;background:transparent;color:var(--teal-dark);font-size:10px;font-weight:800;padding:4px}.cv-box{background:linear-gradient(120deg,#f1fbf8,#f6faff);border:1px dashed #b7ddd3;border-radius:13px;padding:18px;display:flex;align-items:center;gap:17px}.cv-icon{width:47px;height:47px;display:grid;place-items:center;background:#dbf6ee;color:#0c9c82;border-radius:14px;font-size:23px;flex:none}.cv-copy{flex:1;min-width:0}.cv-copy strong{display:block;font:800 12px Manrope,sans-serif;margin-bottom:5px}.cv-copy span{display:block;color:#8290a0;font-size:10px;line-height:1.45}.cv-box .btn{font-size:10px;min-height:37px;padding:9px 12px}.cv-status{margin-top:10px;font-size:10px;color:#6c8c86}.section-space{margin-top:19px}.job-list{display:flex;flex-direction:column}.job-row{display:flex;align-items:center;gap:13px;padding:13px 0;border-top:1px solid #eff2f6}.job-row:first-child{border-top:0;padding-top:0}.company-mark{width:39px;height:39px;display:grid;place-items:center;border-radius:11px;background:#edf3f8;color:#435a75;font:800 13px Manrope,sans-serif;flex:none}.job-main{flex:1;min-width:0}.job-main h3{font:800 11px Manrope,sans-serif;margin:0 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.job-main p{margin:0;color:#8995a5;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.job-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.tag{display:inline-flex;align-items:center;border-radius:20px;background:#f0f3f7;color:#667489;padding:4px 7px;font-size:8px;font-weight:700}.tag.green{background:#e6f8f2;color:#0c987f}.tag.gold{background:#fff5df;color:#9c742a}.tag.red{background:#fff0f0;color:#bb565b}.tag.purple{background:#f0edff;color:#7767cc}.job-side{text-align:right;flex:none}.score{font:800 15px Manrope,sans-serif;color:#12a58a}.score-label{font-size:8px;color:#98a3b0}.small-action{border:0;background:#eef8f5;color:#0b987e;border-radius:8px;padding:7px 9px;font-size:9px;font-weight:800}.deadline-text{font-size:9px;color:#8a95a5;margin-top:5px}.quick-links{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick-link{border:1px solid var(--line);background:#fff;border-radius:11px;padding:13px;text-align:left;display:flex;align-items:center;gap:10px;color:#46546a;font-size:10px;font-weight:700}.quick-link:hover{border-color:#9bd8ca;background:#f8fdfb}.quick-link span{width:29px;height:29px;border-radius:8px;background:#eef8f5;color:#0a9e83;display:grid;place-items:center;font-size:15px}.empty-state{text-align:center;padding:30px 15px;color:#8d98a8}.empty-icon{width:44px;height:44px;border-radius:14px;background:#edf8f5;color:#0a9b83;display:grid;place-items:center;margin:0 auto 12px;font-size:20px}.empty-state strong{display:block;color:#35445a;font:800 12px Manrope,sans-serif;margin-bottom:6px}.empty-state p{font-size:10px;line-height:1.6;margin:0 auto 14px;max-width:300px}
+.page-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:23px}.page-heading .eyebrow{display:block}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.search-control{position:relative;flex:1;min-width:200px}.search-control input{width:100%;border:1px solid #e0e6ed;border-radius:10px;padding:12px 13px 12px 37px;background:white;outline:none;font-size:11px}.search-control:before{content:'⌕';position:absolute;left:13px;top:7px;font-size:20px;color:#8290a0}.select-control{border:1px solid #e0e6ed;background:#fff;border-radius:10px;padding:11px 12px;color:#526077;font-size:10px;outline:none;min-width:140px}.job-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.job-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;transition:.2s;min-width:0}.job-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#cce8e0}.job-card-top{display:flex;align-items:flex-start;gap:11px}.job-card-top .company-mark{width:42px;height:42px}.job-card-top .job-main h3{font-size:12px;white-space:normal;line-height:1.45}.job-card-top .job-main p{font-size:9px}.verified{font-size:8px;color:#0c987f;margin-left:4px}.job-card-desc{font-size:10px;line-height:1.65;color:#788597;margin:13px 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.job-card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #eff2f6;padding-top:12px;margin-top:12px}.job-card-foot .deadline-text{margin:0}.job-card-actions{display:flex;gap:6px}.job-card-actions a,.job-card-actions button{font-size:9px;font-weight:800;border-radius:8px;padding:8px 10px}.apply-link{background:var(--teal);color:#fff}.detail-btn{border:1px solid #e1e7ee;background:#fff;color:#506077}.filters-note{font-size:10px;color:#8e9aaa;margin:0 0 14px}.match-banner{background:linear-gradient(110deg,#142745,#1e4e59);color:#fff;padding:19px 21px;border-radius:15px;display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}.match-banner h2{font:800 16px Manrope,sans-serif;margin:0 0 6px}.match-banner p{font-size:10px;color:#bbd1d4;margin:0;line-height:1.55}.match-banner .btn{background:#6de0c8;color:#103b3b;font-size:10px;white-space:nowrap}.match-score-wrap{width:50px;height:50px;border-radius:50%;border:4px solid #e7f7f2;display:grid;place-items:center;color:#0a9c82;font:800 12px Manrope;flex:none}.match-card{display:flex;gap:13px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;margin-bottom:11px}.match-content{flex:1;min-width:0}.match-content h3{font:800 12px Manrope;margin:0 0 4px}.match-content .match-company{color:#8491a0;font-size:9px}.match-reason{font-size:10px;color:#68778b;line-height:1.55;margin:10px 0}.match-missing{font-size:9px;color:#a27636}.match-side{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:60px}.match-side small{font-size:8px;color:#8d98a6}.profile-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.7fr);gap:15px}.profile-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}.profile-form .full{grid-column:1/-1}.field-control{font-size:11px}.field-control:focus{border-color:var(--teal)}textarea.field-control{min-height:100px;resize:vertical;line-height:1.5}.cv-file-row{display:flex;align-items:center;gap:10px;padding:14px;border:1px dashed #b8d9d1;border-radius:11px;background:#f4fbf8}.cv-file-row input{font-size:10px;max-width:220px}.cv-file-row .btn{font-size:9px;min-height:36px;padding:9px 12px}.skills-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.skill-pill{background:#eef7f5;color:#247f70;border-radius:20px;padding:6px 9px;font-size:9px;font-weight:700}.ai-summary{color:#748193;font-size:10px;line-height:1.65}.premium-hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#13243f,#1d4b55);color:white;padding:32px;border-radius:17px;margin-bottom:17px}.premium-hero:after{content:'✦';position:absolute;right:8%;top:-34px;font-size:190px;color:rgba(255,255,255,.05)}.premium-hero .eyebrow{color:#77ddca}.premium-hero h2{font:800 27px Manrope,sans-serif;max-width:530px;margin:12px 0 9px;letter-spacing:-1px}.premium-hero p{color:#c0d0d7;font-size:11px;line-height:1.7;max-width:500px}.premium-hero .btn{background:#f2cb78;color:#3a2e17;margin-top:12px}.connection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.connection-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px}.connection-card h3{font:800 12px Manrope;margin:0 0 5px}.connection-card p{font-size:10px;color:#7d8999;line-height:1.55}.connection-contact{border-top:1px solid #edf1f5;padding-top:11px;margin-top:11px;font-size:9px;color:#5e6c80;display:flex;flex-direction:column;gap:6px}.premium-lock{background:#fbf8f0;border:1px solid #f0e3c3;border-radius:14px;padding:22px;text-align:center}.premium-lock .lock-icon{font-size:28px;color:#ad853f}.premium-lock h3{font:800 14px Manrope;margin:7px 0}.premium-lock p{font-size:10px;color:#857a64;line-height:1.6;max-width:390px;margin:0 auto 15px}.notification-item{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:9px}.notification-item.unread{border-color:#b8e6da;background:#fbfffd}.notice-dot{width:9px;height:9px;border-radius:50%;background:var(--teal);margin-top:5px;flex:none}.notification-item h3{font:800 11px Manrope;margin:0 0 5px}.notification-item p{font-size:10px;color:#748194;line-height:1.55;margin:0}.notification-item time{display:block;font-size:8px;color:#a0a9b6;margin-top:7px}.admin-panel{border:1px solid #cbe4dc;background:#fbfffd}.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-form .full{grid-column:1/-1}.admin-form input,.admin-form textarea,.admin-form select{border:1px solid #dce6e4;border-radius:9px;padding:10px;background:white;font-size:10px;width:100%}.admin-form textarea{min-height:85px}.toast{position:fixed;right:22px;top:20px;z-index:100;background:#162740;color:#fff;padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);font-size:11px;max-width:min(390px,calc(100vw - 40px));opacity:0;transform:translateY(-10px);pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:translateY(0)}.modal{position:fixed;inset:0;background:rgba(11,22,39,.6);z-index:80;display:grid;place-items:center;padding:18px}.modal-card{position:relative;background:#fff;border-radius:18px;width:min(100%,440px);padding:29px;box-shadow:0 20px 60px rgba(0,0,0,.22)}.modal-wide{width:min(100%,610px);max-height:85vh;overflow:auto}.modal-card h2{font:800 23px Manrope;letter-spacing:-.7px;margin:8px 0 10px}.modal-card p{font-size:11px;color:#718094;line-height:1.7}.modal-close{position:absolute;right:14px;top:12px;border:0;background:#f1f4f7;border-radius:50%;width:29px;height:29px;color:#667489;font-size:18px}.payment-spark{font-size:28px;color:#c69848;margin-bottom:10px}.price-line{display:flex;align-items:baseline;gap:8px;margin:18px 0}.price-line strong{font:800 38px Manrope;letter-spacing:-2px;color:var(--navy)}.price-line span{color:#8c98a7;font-size:10px}.benefit-list{padding-left:17px;color:#536175;font-size:10px;line-height:2}.fine-print{font-size:9px!important;color:#929dac!important}.center{text-align:center}.modal-card .btn{margin-top:10px}
+@media(max-width:1150px){.sidebar{width:225px}.main-area{margin-left:225px}.topbar{padding:0 27px}.content-wrap{padding:27px}.stats-grid{grid-template-columns:repeat(2,1fr)}.job-cards{grid-template-columns:1fr}}
+@media(max-width:800px){.auth-shell{grid-template-columns:1fr}.auth-brand{display:none}.auth-panel{min-height:100vh;padding:30px 22px}.mobile-brand{display:inline-flex;margin-bottom:44px}.auth-panel-inner{max-width:430px}.sidebar{transform:translateX(-105%);transition:transform .25s;width:260px;box-shadow:15px 0 40px rgba(0,0,0,.15)}.sidebar.open{transform:translateX(0)}.mobile-close{display:block;margin-left:auto;color:#c2ccda;font-size:24px}.sidebar-top{display:flex;align-items:center}.main-area{margin-left:0}.menu-toggle{display:block;color:#5f6e82}.topbar{height:68px;padding:0 18px}.topbar-date{display:none}.topbar-actions{gap:13px}.content-wrap{padding:22px 17px}.dashboard-grid,.profile-grid{grid-template-columns:1fr}.page-footer{flex-wrap:wrap}.connection-grid{grid-template-columns:1fr}}
+@media(max-width:540px){.auth-heading h2{font-size:28px}.form-grid{grid-template-columns:1fr}.welcome-row{flex-direction:column}.welcome-row h1,.page-heading h1{font-size:23px}.welcome-actions{width:100%}.stats-grid{gap:9px}.stat-card{padding:13px}.stat-value{font-size:21px}.stat-caption{font-size:8px}.panel{padding:15px}.cv-box{align-items:flex-start;flex-wrap:wrap}.cv-box .btn{margin-left:63px}.quick-links{grid-template-columns:1fr 1fr}.job-row{gap:8px}.job-row .company-mark{width:33px;height:33px}.job-row .job-side{min-width:53px}.page-heading{align-items:flex-start;flex-direction:column}.toolbar{display:grid;grid-template-columns:1fr 1fr}.search-control{grid-column:1/-1}.select-control{min-width:0;width:100%}.job-cards{grid-template-columns:1fr}.match-banner{align-items:flex-start;flex-direction:column}.match-banner .btn{width:100%}.profile-form,.admin-form{grid-template-columns:1fr}.profile-form .full,.admin-form .full{grid-column:auto}.topbar-title{font-size:15px}.topbar-kicker{font-size:7px}.page-footer{gap:8px}.page-footer span:nth-child(2){order:3;width:100%}.modal-card{padding:24px 20px}}
+
+  .brand-mark svg{width:26px;height:26px;display:block;color:#fff}
+  </style>
+  <script>
+/* Public Supabase browser settings. Never put server secrets here. */
+window.KAZIMATCH_CONFIG = {
+  SUPABASE_URL: "https://YOUR_PROJECT.supabase.co",
+  SUPABASE_ANON_KEY: "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY",
+  APP_NAME: "KaziMatch"
+};
+  </script>
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <main id="authScreen" class="auth-shell">
+    <section class="auth-brand">
+      <div class="brand brand-light"><span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 7h10v13L32 7h12L27 24l17 17H30L18 29v12H8z" fill="currentColor"/><path d="M5 34c8-13 19-17 35-25l-1 9 7-12-14 2 7 2C22 18 11 26 5 34z" fill="#16c6a6"/><path d="M21 27h7l-2 4-1 10h-3l-1-10z" fill="#fff"/></svg></span><span>Kazi<span class="brand-accent">Match</span></span></div>
+      <div class="auth-pitch">
+        <div class="eyebrow eyebrow-light"><span class="pulse-dot"></span> YOUR NEXT CHAPTER STARTS HERE</div>
+        <h1>Find work that<br><span>fits your future.</span></h1>
+        <p>One profile. Smarter matches. Opportunities from across Kenya, brought into one place.</p>
+        <div class="auth-proof-row">
+          <div class="proof-item"><strong>AI</strong><span>CV matching</span></div>
+          <div class="proof-item"><strong>47</strong><span>Counties</span></div>
+          <div class="proof-item"><strong>1 place</strong><span>For your search</span></div>
+        </div>
+      </div>
+      <div class="auth-footer">Built for Kenyan talent <span>•</span> <span id="yearText"></span></div>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-panel-inner">
+        <div class="mobile-brand brand"><span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 7h10v13L32 7h12L27 24l17 17H30L18 29v12H8z" fill="currentColor"/><path d="M5 34c8-13 19-17 35-25l-1 9 7-12-14 2 7 2C22 18 11 26 5 34z" fill="#16c6a6"/><path d="M21 27h7l-2 4-1 10h-3l-1-10z" fill="#fff"/></svg></span><span>Kazi<span class="brand-accent">Match</span></span></div>
+        <div class="auth-heading">
+          <span class="eyebrow">WELCOME TO KAZIMATCH</span>
+          <h2 id="authTitle">Welcome back</h2>
+          <p id="authSubtitle">Sign in to see opportunities selected for you.</p>
+        </div>
+        <form id="authForm" class="auth-form">
+          <div id="nameFields" class="form-grid hidden">
+            <label>First name<input id="firstName" autocomplete="given-name" placeholder="e.g. Amina" maxlength="80"></label>
+            <label>Last name<input id="lastName" autocomplete="family-name" placeholder="e.g. Otieno" maxlength="80"></label>
+          </div>
+          <label>Email address<input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+          <label>Password<input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 8 characters" minlength="8" required></label>
+          <label id="confirmPasswordWrap" class="hidden">Confirm password<input id="confirmPassword" type="password" autocomplete="new-password" minlength="8"></label>
+          <label id="termsWrap" class="checkline hidden"><input id="termsCheck" type="checkbox"><span>I am 18 or older and agree to the <a href="#privacy" data-static="privacy">privacy notice</a> and AI-assisted CV processing.</span></label>
+          <button id="authSubmit" class="btn btn-primary btn-wide" type="submit">Sign in <span>→</span></button>
+        </form>
+        <div class="auth-divider"><span>OR</span></div>
+        <p class="auth-switch"><span id="authSwitchText">New to KaziMatch?</span> <button id="authSwitch" class="text-button" type="button">Create an account</button></p>
+        <p class="auth-note"><span class="shield-icon">⌑</span> Your CV is private and only used to find relevant roles.</p>
+        <div id="configWarning" class="config-warning hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a class="brand" href="#dashboard" aria-label="KaziMatch home"><span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 7h10v13L32 7h12L27 24l17 17H30L18 29v12H8z" fill="currentColor"/><path d="M5 34c8-13 19-17 35-25l-1 9 7-12-14 2 7 2C22 18 11 26 5 34z" fill="#16c6a6"/><path d="M21 27h7l-2 4-1 10h-3l-1-10z" fill="#fff"/></svg></span><span>Kazi<span class="brand-accent">Match</span></span></a>
+        <button class="icon-btn mobile-close" id="closeSidebar" aria-label="Close menu">×</button>
+      </div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-ico">⌂</span> Overview</button>
+        <button class="nav-item" data-page="jobs"><span class="nav-ico">▤</span> Explore jobs <span id="jobsNavCount" class="nav-count">0</span></button>
+        <button class="nav-item" data-page="matches"><span class="nav-ico">✳</span> AI matches <span id="matchesNavCount" class="nav-count accent-count">0</span></button>
+        <button class="nav-item" data-page="upcoming"><span class="nav-ico">◷</span> Upcoming</button>
+        <button class="nav-item" data-page="closed"><span class="nav-ico">✓</span> Concluded</button>
+      </nav>
+      <div class="sidebar-separator"></div>
+      <div class="workspace-label">YOUR CAREER</div>
+      <nav class="side-nav">
+        <button class="nav-item" data-page="profile"><span class="nav-ico">▧</span> My CV & profile</button>
+        <button class="nav-item" data-page="connections"><span class="nav-ico">◎</span> Special connections <span class="premium-mini">PRO</span></button>
+        <button class="nav-item" data-page="notifications"><span class="nav-ico">♧</span> Notifications <span id="notificationNavCount" class="notification-count hidden">0</span></button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-premium">
+        <div class="premium-orbit">✧</div>
+        <div class="premium-tag">KAZIMATCH PLUS</div>
+        <h3>Get closer to<br>your next yes.</h3>
+        <p>Unlock curated recruiter and industry connections.</p>
+        <button class="btn btn-premium btn-wide" data-page="premium">Explore Premium <span>→</span></button>
+      </div>
+      <div class="sidebar-user">
+        <div class="avatar" id="userAvatar">KM</div>
+        <div class="user-meta"><strong id="sidebarUserName">Your profile</strong><span id="sidebarUserEmail">member@email.com</span></div>
+        <button id="signOutBtn" class="icon-btn signout-btn" title="Sign out" aria-label="Sign out">↗</button>
+      </div>
+    </aside>
+
+    <section class="main-area">
+      <header class="topbar">
+        <div class="topbar-left"><button class="icon-btn menu-toggle" id="openSidebar" aria-label="Open menu">☰</button><div><div class="topbar-kicker">KENYA'S CAREER SPACE</div><div class="topbar-title" id="topbarTitle">Overview</div></div></div>
+        <div class="topbar-actions">
+          <div class="topbar-date" id="todayText"></div>
+          <button id="browserNotifyBtn" class="icon-btn notify-permission" title="Enable browser notifications" aria-label="Enable browser notifications">♢</button>
+          <button class="notification-bell" data-page="notifications" aria-label="View notifications">♧<span id="bellDot" class="bell-dot hidden"></span></button>
+          <div class="top-avatar" id="topAvatar">KM</div>
+        </div>
+      </header>
+      <div class="content-wrap">
+        <div id="pageContent"></div>
+        <footer class="page-footer"><span>© <span id="footerYear"></span> KaziMatch</span><span>Opportunities change. Always confirm details with the employer.</span><a href="#privacy" data-static="privacy">Privacy & data use</a></footer>
+      </div>
+    </section>
+  </div>
+
+  <div id="privacyModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+    <div class="modal-card modal-wide"><button class="modal-close" data-close-modal aria-label="Close">×</button><span class="eyebrow">YOUR DATA, YOUR CHOICE</span><h2 id="privacyTitle">Privacy & AI use</h2><p>KaziMatch stores your account details and CV in a private account space. When you ask for a CV scan or job matches, the CV or extracted professional profile is sent to the configured AI provider to produce your results.</p><p>We use job-related information such as skills, qualifications, work experience and your stated location preferences. The matching score is guidance, not a hiring decision or a guarantee of employment.</p><p>Your CV is not displayed publicly. You can remove your CV from your account or request account deletion by contacting the site administrator. Do not upload national ID documents, bank details or information that is not needed for a job application.</p><p>The service should be configured by its operator to comply with Kenya's Data Protection Act, 2019, including an appropriate privacy notice, retention schedule, security controls and data-subject request process.</p><button class="btn btn-primary" data-close-modal>Close</button></div>
+  </div>
+  <div id="paymentModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
+    <div class="modal-card"><button class="modal-close" data-close-modal aria-label="Close">×</button><div class="payment-spark">✦</div><span class="eyebrow">KAZIMATCH PLUS</span><h2 id="paymentTitle">Open the right doors.</h2><p>Special Connections gives you access to curated recruiter, employer and industry contacts listed on KaziMatch.</p><div class="price-line"><strong>$15</strong><span>/ 30 days</span></div><ul class="benefit-list"><li>Curated recruiter and employer contacts</li><li>Industry mentors and professional connections</li><li>Direct contact details for listed connections</li></ul><p class="fine-print">Premium does not guarantee an interview or job offer. Payment is securely handled by IntaSend. The account is upgraded only after payment confirmation.</p><button id="checkoutBtn" class="btn btn-primary btn-wide">Continue to secure payment <span>→</span></button><p class="fine-print center">USD card checkout by default. Configure KES in Vercel to offer M-Pesa-compatible checkout.</p></div>
+  </div>
+
+  <script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const config = window.KAZIMATCH_CONFIG || {};
+const isConfigured = config.SUPABASE_URL && !config.SUPABASE_URL.includes('YOUR_PROJECT') && config.SUPABASE_ANON_KEY && !config.SUPABASE_ANON_KEY.includes('YOUR_SUPABASE');
+let supabase = null;
+let currentUser = null;
+let profile = null;
+let allJobs = [];
+let matches = [];
+let notifications = [];
+let currentPage = 'dashboard';
+let isAdmin = false;
+let authMode = 'signin';
+let lastNoticeIds = new Set();
+let toastTimer;
+
+$('#yearText').textContent = new Date().getFullYear();
+$('#footerYear').textContent = new Date().getFullYear();
+$('#todayText').textContent = new Intl.DateTimeFormat('en-KE', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date());
+
+function escapeHtml(value = '') {
+  return String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
+}
+function safeUrl(value) {
+  try { const url = new URL(value); return ['https:', 'http:'].includes(url.protocol) ? url.href : '#'; }
+  catch { return '#'; }
+}
+function initials(name = '') {
+  return name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0].toUpperCase()).join('') || 'KM';
+}
+function toast(message, error = false) {
+  const el = $('#toast');
+  el.textContent = message;
+  el.style.background = error ? '#7c303d' : '#162740';
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3600);
+}
+function fmtDate(value) {
+  if (!value) return 'Date not stated';
+  const d = new Date(value);
+  if (!Number.isFinite(d.getTime())) return 'Date not stated';
+  return new Intl.DateTimeFormat('en-KE', { day: 'numeric', month: 'short', year: 'numeric' }).format(d);
+}
+function timeAgo(value) {
+  const d = new Date(value);
+  if (!Number.isFinite(d.getTime())) return '';
+  const diff = Math.max(1, Math.floor((Date.now() - d.getTime()) / 86400000));
+  return diff === 1 ? '1 day ago' : `${diff} days ago`;
+}
+function activePremium() {
+  return Boolean(profile?.premium_until && new Date(profile.premium_until).getTime() > Date.now());
+}
+function getJobFromMatch(match) { return Array.isArray(match.jobs) ? match.jobs[0] : match.jobs; }
+function apiHeaders() { return {}; }
+async function api(path, options = {}) {
+  const { data: sessionData } = await supabase.auth.getSession();
+  const token = sessionData.session?.access_token;
+  const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const response = await fetch(path, { ...options, headers, body: options.body && typeof options.body !== 'string' ? JSON.stringify(options.body) : options.body });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
+  return data;
+}
+function setAuthMode(mode) {
+  authMode = mode;
+  const signup = mode === 'signup';
+  $('#authTitle').textContent = signup ? 'Create your account' : 'Welcome back';
+  $('#authSubtitle').textContent = signup ? 'Set up your profile and discover your next opportunity.' : 'Sign in to see opportunities selected for you.';
+  $('#nameFields').classList.toggle('hidden', !signup);
+  $('#confirmPasswordWrap').classList.toggle('hidden', !signup);
+  $('#termsWrap').classList.toggle('hidden', !signup);
+  $('#authSwitchText').textContent = signup ? 'Already have an account?' : 'New to KaziMatch?';
+  $('#authSwitch').textContent = signup ? 'Sign in' : 'Create an account';
+  $('#authSubmit').innerHTML = signup ? 'Create account <span>→</span>' : 'Sign in <span>→</span>';
+  $('#authPassword').autocomplete = signup ? 'new-password' : 'current-password';
+  $('#confirmPassword').required = signup;
+  $('#firstName').required = signup;
+  $('#lastName').required = signup;
+  $('#termsCheck').required = signup;
+}
+$('#authSwitch').addEventListener('click', () => setAuthMode(authMode === 'signin' ? 'signup' : 'signin'));
+
+function showAuth() {
+  $('#authScreen').classList.remove('hidden');
+  $('#appShell').classList.add('hidden');
+}
+function showApp() {
+  $('#authScreen').classList.add('hidden');
+  $('#appShell').classList.remove('hidden');
+}
+
+async function apiCallWithOptionalToken(path, options = {}) { return api(path, options); }
+
+async function loadProfile() {
+  const result = await api('/api/profile');
+  profile = result.profile || {};
+  if (!profile.user_id) {
+    const meta = currentUser.user_metadata || {};
+    const name = `${meta.first_name || ''} ${meta.last_name || ''}`.trim();
+    const result2 = await api('/api/profile', { method: 'POST', body: {
+      first_name: meta.first_name || '', last_name: meta.last_name || '', county: '', preferred_roles: [], preferred_locations: []
+    } });
+    profile = result2.profile;
+  }
+  syncUserLabels();
+}
+function syncUserLabels() {
+  const fullName = `${profile?.first_name || ''} ${profile?.last_name || ''}`.trim() || currentUser?.user_metadata?.full_name || 'Your profile';
+  $('#sidebarUserName').textContent = fullName;
+  $('#sidebarUserEmail').textContent = currentUser?.email || '';
+  $('#userAvatar').textContent = initials(fullName);
+  $('#topAvatar').textContent = initials(fullName);
+}
+async function loadJobs() {
+  const result = await api('/api/jobs');
+  allJobs = result.jobs || [];
+  $('#jobsNavCount').textContent = allJobs.filter(job => job.status === 'open').length;
+}
+async function loadMatches() {
+  try { const result = await api('/api/matches'); matches = result.matches || []; }
+  catch (error) { console.warn(error); matches = []; }
+  $('#matchesNavCount').textContent = matches.length;
+}
+async function loadNotifications(silent = false) {
+  try {
+    const result = await api('/api/notifications');
+    notifications = result.notifications || [];
+    const unread = result.unread || 0;
+    $('#notificationNavCount').textContent = unread;
+    $('#notificationNavCount').classList.toggle('hidden', unread < 1);
+    $('#bellDot').classList.toggle('hidden', unread < 1);
+    if (!silent && 'Notification' in window && Notification.permission === 'granted') {
+      const fresh = notifications.filter(item => !item.read_at && !lastNoticeIds.has(item.id));
+      fresh.slice(0, 3).forEach(item => new Notification(item.title, { body: item.body, icon: '/favicon.ico' }));
+    }
+    lastNoticeIds = new Set(notifications.map(item => item.id));
+  } catch (error) { console.warn('Notifications:', error.message); }
+}
+async function loadAdminFlag() {
+  try { const result = await api('/api/admin-jobs'); isAdmin = Boolean(result.is_admin); }
+  catch { isAdmin = false; }
+}
+async function refreshAppData() {
+  await Promise.all([loadProfile(), loadJobs(), loadMatches(), loadNotifications(true), loadAdminFlag()]);
+  renderPage();
+}
+async function onSession(user) {
+  currentUser = user;
+  if (!user) { currentUser = null; profile = null; matches = []; notifications = []; showAuth(); return; }
+  showApp();
+  try { await refreshAppData(); }
+  catch (error) { toast(error.message, true); }
+  const paymentReturned = new URLSearchParams(location.search).get('payment');
+  if (paymentReturned) {
+    history.replaceState({}, '', location.pathname);
+    if (paymentReturned === 'returned') {
+      toast('Payment returned. Premium activates after IntaSend confirms the payment. Refresh your profile in a moment.');
+      setTimeout(async () => { try { await loadProfile(); renderPage(); } catch {} }, 5000);
+    }
+  }
+}
+
+$('#authForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!isConfigured) return toast('Add your Supabase project URL and anon key in public/config.js first.', true);
+  const email = $('#authEmail').value.trim();
+  const password = $('#authPassword').value;
+  const button = $('#authSubmit');
+  button.disabled = true; button.textContent = authMode === 'signup' ? 'Creating account…' : 'Signing in…';
+  try {
+    if (authMode === 'signup') {
+      if (password !== $('#confirmPassword').value) throw new Error('Your passwords do not match.');
+      if (!$('#termsCheck').checked) throw new Error('Please confirm you are 18 or older and agree to AI-assisted CV processing.');
+      const first = $('#firstName').value.trim(); const last = $('#lastName').value.trim();
+      const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { first_name: first, last_name: last, full_name: `${first} ${last}`.trim() }, emailRedirectTo: location.origin } });
+      if (error) throw error;
+      if (!data.session) { toast('Account created. Check your email to confirm your address, then sign in.'); setAuthMode('signin'); }
+      else { toast('Your KaziMatch account is ready.'); await onSession(data.user); }
+    } else {
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      toast('Welcome back.'); await onSession(data.user);
+    }
+  } catch (error) { toast(error.message, true); }
+  finally { button.disabled = false; button.innerHTML = authMode === 'signup' ? 'Create account <span>→</span>' : 'Sign in <span>→</span>'; }
+});
+
+$('#signOutBtn').addEventListener('click', async () => { await supabase.auth.signOut(); toast('You have signed out.'); });
+$('#browserNotifyBtn').addEventListener('click', async () => {
+  if (!('Notification' in window)) return toast('This browser does not support desktop notifications.', true);
+  const permission = await Notification.requestPermission();
+  toast(permission === 'granted' ? 'Browser notifications enabled while KaziMatch is open.' : 'Notification permission was not granted.');
+});
+$('#openSidebar').addEventListener('click', () => $('#sidebar').classList.add('open'));
+$('#closeSidebar').addEventListener('click', () => $('#sidebar').classList.remove('open'));
+
+function navTo(page) {
+  currentPage = page;
+  $$('.nav-item').forEach(button => button.classList.toggle('active', button.dataset.page === page));
+  $('#sidebar').classList.remove('open');
+  const titles = { dashboard: 'Overview', jobs: 'Explore jobs', matches: 'AI matches', upcoming: 'Upcoming opportunities', closed: 'Concluded opportunities', profile: 'My CV & profile', connections: 'Special connections', notifications: 'Notifications', premium: 'KaziMatch Plus' };
+  $('#topbarTitle').textContent = titles[page] || 'KaziMatch';
+  renderPage();
+}
+document.addEventListener('click', event => {
+  const pageBtn = event.target.closest('[data-page]');
+  if (pageBtn) { event.preventDefault(); navTo(pageBtn.dataset.page); }
+  if (event.target.closest('[data-static="privacy"]')) { event.preventDefault(); $('#privacyModal').classList.remove('hidden'); }
+  if (event.target.closest('[data-close-modal]')) { $('#privacyModal').classList.add('hidden'); $('#paymentModal').classList.add('hidden'); }
+  const detail = event.target.closest('[data-job-detail]'); if (detail) showJobDetail(detail.dataset.jobDetail);
+  const runMatch = event.target.closest('[data-run-matches]'); if (runMatch) runAIMatches(runMatch);
+  const markRead = event.target.closest('[data-mark-read]'); if (markRead) markNotification(markRead.dataset.markRead);
+  if (event.target.id === 'markAllRead') markNotification('all');
+  const premiumButton = event.target.closest('[data-open-premium]'); if (premiumButton) openPremiumModal();
+});
+
+function formatSalary(job) {
+  if (job.salary_min == null && job.salary_max == null) return 'Salary not stated';
+  const currency = job.currency || 'KES';
+  const fmt = value => Number(value).toLocaleString('en-KE', { maximumFractionDigits: 0 });
+  if (job.salary_min != null && job.salary_max != null) return `${currency} ${fmt(job.salary_min)}–${fmt(job.salary_max)}`;
+  return `${currency} ${fmt(job.salary_min ?? job.salary_max)}${job.salary_min != null ? '+' : ''}`;
+}
+function statusTag(status) {
+  const map = { open: ['Open now', 'green'], upcoming: ['Upcoming', 'gold'], closed: ['Concluded', 'red'] };
+  const [label, type] = map[status] || ['Listing', ''];
+  return `<span class="tag ${type}">${label}</span>`;
+}
+function jobCard(job, match = null) {
+  if (!job) return '';
+  const companyInitial = initials(job.company);
+  const description = escapeHtml(job.description || 'The employer has not provided a detailed job description. Open the application page to review the full requirements.');
+  const application = safeUrl(job.application_url || job.source_url);
+  const deadlineText = job.deadline ? `Closes ${fmtDate(job.deadline)}` : 'Deadline not stated';
+  return `<article class="job-card">
+    <div class="job-card-top"><div class="company-mark">${escapeHtml(companyInitial)}</div><div class="job-main"><h3>${escapeHtml(job.title)} ${job.is_verified ? '<span class="verified">✓ Verified source</span>' : ''}</h3><p>${escapeHtml(job.company || 'Employer not stated')} · ${escapeHtml(job.location || job.county || 'Kenya')}</p><div class="job-meta">${statusTag(job.status)}<span class="tag">${escapeHtml(job.employment_type || 'Not specified')}</span>${job.category ? `<span class="tag">${escapeHtml(job.category)}</span>` : ''}</div></div>${match ? `<div class="match-score-wrap">${Number(match.fit_score)}%</div>` : ''}</div>
+    <p class="job-card-desc">${description}</p>
+    ${match ? `<div class="ai-summary">${escapeHtml(match.rationale || '')}${match.missing_skills?.length ? `<div class="match-missing">Skills to strengthen: ${escapeHtml(match.missing_skills.join(', '))}</div>` : ''}</div>` : ''}
+    <div class="job-card-foot"><div><div class="deadline-text">${escapeHtml(deadlineText)}</div><div class="deadline-text">${escapeHtml(formatSalary(job))}</div></div><div class="job-card-actions"><button class="detail-btn" data-job-detail="${escapeHtml(job.id)}">Details</button>${application !== '#' && job.status !== 'closed' ? `<a class="apply-link" href="${escapeHtml(application)}" target="_blank" rel="noopener noreferrer">Apply ↗</a>` : ''}</div></div>
+  </article>`;
+}
+function emptyState(title, message, buttonLabel = '', page = '') {
+  return `<div class="empty-state"><div class="empty-icon">✧</div><strong>${escapeHtml(title)}</strong><p>${escapeHtml(message)}</p>${buttonLabel ? `<button class="btn btn-primary" data-page="${escapeHtml(page)}">${escapeHtml(buttonLabel)}</button>` : ''}</div>`;
+}
+function renderDashboard() {
+  const active = allJobs.filter(job => job.status === 'open');
+  const upcoming = allJobs.filter(job => job.status === 'upcoming');
+  const topMatches = matches.slice(0, 3);
+  const profileName = profile?.first_name || 'there';
+  const cvReady = Boolean(profile?.cv_profile);
+  return `<div class="welcome-row"><div><span class="eyebrow-small">YOUR CAREER, IN FOCUS</span><h1>Good ${new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 17 ? 'afternoon' : 'evening'}, ${escapeHtml(profileName)}.</h1><p>Here is what is happening in your job search today.</p></div><div class="welcome-actions"><button class="btn btn-outline" data-page="jobs">Explore opportunities</button><button class="btn btn-primary" data-page="profile">${cvReady ? 'Update my CV' : 'Upload my CV'} <span>→</span></button></div></div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-top">Open opportunities <span class="stat-ico">▤</span></div><div class="stat-value">${active.length}</div><div class="stat-caption">Currently accepting applications</div></div>
+    <div class="stat-card"><div class="stat-top">Your AI matches <span class="stat-ico">✳</span></div><div class="stat-value">${matches.length}</div><div class="stat-caption">Based on your uploaded CV</div></div>
+    <div class="stat-card"><div class="stat-top">Upcoming roles <span class="stat-ico">◷</span></div><div class="stat-value">${upcoming.length}</div><div class="stat-caption">Scheduled to open later</div></div>
+    <div class="stat-card"><div class="stat-top">Profile status <span class="stat-ico">♙</span></div><div class="stat-value" style="font-size:18px">${cvReady ? 'Ready' : 'Not set'}</div><div class="stat-caption">${cvReady ? `CV scanned ${fmtDate(profile.cv_scanned_at)}` : 'Upload a CV to start matching'}</div></div>
+  </div>
+  <div class="dashboard-grid"><div>
+    <section class="panel"><div class="panel-head"><div><h2>Make your next move</h2><p>${cvReady ? 'Your CV has been scanned. Refresh your matches as new jobs arrive.' : 'Add your CV so the AI can understand your skills and experience.'}</p></div><span class="tag green">AI career tools</span></div>
+      <div class="cv-box"><div class="cv-icon">▧</div><div class="cv-copy"><strong>${cvReady ? 'Your CV profile is ready' : 'Build your career profile'}</strong><span>${cvReady ? `${(profile.cv_profile.skills || []).length} skills identified · ${profile.cv_profile.experience_years || 0} years experience identified` : 'Upload a PDF or Word CV. KaziMatch will extract your professional skills and compare them with available roles.'}</span></div><button class="btn btn-primary" data-page="profile">${cvReady ? 'View profile' : 'Upload CV'} →</button></div>
+    </section>
+    <section class="panel section-space"><div class="panel-head"><div><h2>Recommended for you</h2><p>Roles with the strongest AI fit to your profile</p></div><button class="inline-link" data-page="matches">See all matches →</button></div>
+      ${topMatches.length ? `<div class="job-list">${topMatches.map(match => { const job = getJobFromMatch(match); return job ? `<div class="job-row"><div class="company-mark">${escapeHtml(initials(job.company))}</div><div class="job-main"><h3>${escapeHtml(job.title)}</h3><p>${escapeHtml(job.company)} · ${escapeHtml(job.location || job.county || 'Kenya')}</p><div class="job-meta">${statusTag(job.status)}<span class="tag">${escapeHtml(job.employment_type || 'Role')}</span></div></div><div class="job-side"><div class="score">${match.fit_score}%</div><div class="score-label">FIT SCORE</div></div></div>` : ''; }).join('')}</div>` : emptyState('No matches yet','Scan your CV and generate matches to see roles that align with your experience.','Go to my CV','profile')}
+    </section>
+  </div><div>
+    <section class="panel"><div class="panel-head"><div><h2>Career shortcuts</h2><p>Pick up where you left off</p></div></div><div class="quick-links"><button class="quick-link" data-page="jobs"><span>⌕</span>Browse jobs</button><button class="quick-link" data-page="upcoming"><span>◷</span>Coming soon</button><button class="quick-link" data-page="profile"><span>▧</span>My CV</button><button class="quick-link" data-page="connections"><span>◎</span>Connections</button></div></section>
+    <section class="panel section-space"><div class="panel-head"><div><h2>Premium access</h2><p>Open up your professional network</p></div><span class="tag gold">$15 / 30 days</span></div><p class="ai-summary">Connect with curated recruiters, employers and industry contacts through Special Connections.</p><button class="btn btn-outline btn-wide" data-page="premium">Explore KaziMatch Plus →</button></section>
+    ${isAdmin ? adminPanel() : ''}
+  </div></div>`;
+}
+function renderJobsPage(status = 'all') {
+  const filtered = status === 'all' ? allJobs : allJobs.filter(job => job.status === status);
+  const pageTitle = status === 'all' ? 'Explore jobs across Kenya' : status === 'upcoming' ? 'Opportunities opening soon' : 'Concluded opportunities';
+  const subtitle = status === 'all' ? 'Search listings collected from connected feeds and verified employer submissions.' : status === 'upcoming' ? 'Keep an eye on opportunities with future opening dates.' : 'These listings have passed their stated deadline or are marked as closed.';
+  return `<div class="page-heading"><div><span class="eyebrow">THE OPPORTUNITY BOARD</span><h1>${pageTitle}</h1><p>${subtitle}</p></div><span class="tag">${filtered.length} listings</span></div>
+  <div class="toolbar"><div class="search-control"><input id="jobSearch" type="search" placeholder="Search job title, company, skill or keyword…"></div><select id="countyFilter" class="select-control"><option value="">All counties</option>${['Nairobi','Mombasa','Kisumu','Nakuru','Uasin Gishu','Kiambu','Machakos','Kakamega','Nyeri','Meru','Kajiado','Garissa','Turkana','Kilifi','Laikipia'].map(c => `<option>${c}</option>`).join('')}</select><select id="statusFilter" class="select-control"><option value="all">All statuses</option><option value="open">Open now</option><option value="upcoming">Upcoming</option><option value="closed">Concluded</option></select></div>
+  <p class="filters-note">Listings retain a link to their original employer or source. Always confirm the deadline and requirements before applying.</p><div id="jobResults" class="job-cards">${filtered.length ? filtered.map(job => jobCard(job)).join('') : emptyState('No listings published yet','Connect approved job feeds or add employer listings from the administrator panel. New listings will appear here.')}</div>
+  ${status === 'all' && isAdmin ? adminPanel() : ''}`;
+}
+function adminPanel() {
+  return `<section class="panel admin-panel section-space"><div class="panel-head"><div><h2>Administrator · Publish a job</h2><p>Add a listing from an employer that has authorised publication.</p></div><span class="tag green">Admin</span></div><form id="adminJobForm" class="admin-form">
+    <input name="title" placeholder="Job title" required maxlength="180"><input name="company" placeholder="Employer / company" required maxlength="160"><input name="location" placeholder="Location e.g. Nairobi"><input name="county" placeholder="County"><input name="category" placeholder="Category / industry"><input name="employment_type" placeholder="Full-time, contract, internship…"><input name="application_url" type="url" placeholder="https:// employer application link" required class="full"><label class="form-field">Opening date<input name="opens_at" type="date"></label><label class="form-field">Application deadline<input name="deadline" type="date"></label><textarea name="description" placeholder="Job description and requirements" class="full"></textarea><button class="btn btn-primary" type="submit">Publish listing →</button>
+  </form></section>`;
+}
+function renderMatches() {
+  const cards = matches.map(match => { const job = getJobFromMatch(match); return job ? `<div class="match-card"><div class="match-side"><div class="match-score-wrap">${match.fit_score}%</div><small>FIT SCORE</small></div><div class="match-content"><h3>${escapeHtml(job.title)}</h3><div class="match-company">${escapeHtml(job.company)} · ${escapeHtml(job.location || job.county || 'Kenya')} · ${escapeHtml(job.status)}</div><p class="match-reason">${escapeHtml(match.rationale || 'AI match based on your CV profile.')}</p>${match.missing_skills?.length ? `<div class="match-missing">Skills to strengthen: ${escapeHtml(match.missing_skills.join(', '))}</div>` : ''}<div class="job-meta">${statusTag(job.status)}<span class="tag">${escapeHtml(job.employment_type || 'Not specified')}</span><span class="tag">${escapeHtml(fmtDate(job.deadline))}</span></div><div class="job-card-actions" style="margin-top:12px"><button class="detail-btn" data-job-detail="${escapeHtml(job.id)}">View details</button>${job.status !== 'closed' && safeUrl(job.application_url || job.source_url) !== '#' ? `<a class="apply-link" href="${escapeHtml(safeUrl(job.application_url || job.source_url))}" target="_blank" rel="noopener noreferrer">Apply ↗</a>` : ''}</div></div></div>` : ''; }).join('');
+  return `<div class="page-heading"><div><span class="eyebrow">YOUR PERSONAL SHORTLIST</span><h1>AI job matches</h1><p>See how your professional profile aligns with available roles.</p></div><button class="btn btn-primary" data-run-matches>✳ Refresh AI matches</button></div>
+  <div class="match-banner"><div><h2>Your next role could be closer than you think.</h2><p>AI compares your CV with the job requirements and explains the fit. Review each employer's requirements yourself.</p></div><button class="btn" data-page="profile">${profile?.cv_profile ? 'View CV profile' : 'Upload your CV'} →</button></div>
+  ${!profile?.cv_profile ? emptyState('Your CV is needed first','Upload and scan your CV so KaziMatch can understand your skills and experience.','Upload CV','profile') : cards || emptyState('No strong matches found yet','Try refreshing after more jobs are published, or update your CV and job preferences.','Explore all jobs','jobs')}`;
+}
+function renderProfile() {
+  const cv = profile?.cv_profile;
+  const skills = cv?.skills || [];
+  return `<div class="page-heading"><div><span class="eyebrow">YOUR CAREER PROFILE</span><h1>My CV & profile</h1><p>Keep your professional details current to improve job relevance.</p></div>${activePremium() ? '<span class="tag gold">PLUS MEMBER</span>' : ''}</div>
+  <div class="profile-grid"><div>
+    <section class="panel"><div class="panel-head"><div><h2>Personal details & preferences</h2><p>Only you can view and update this profile.</p></div></div><form id="profileForm" class="profile-form">
+      <label class="form-field">First name<input class="field-control" name="first_name" value="${escapeHtml(profile?.first_name || '')}" required maxlength="80"></label><label class="form-field">Last name<input class="field-control" name="last_name" value="${escapeHtml(profile?.last_name || '')}" required maxlength="80"></label>
+      <label class="form-field">Your county<select class="field-control" name="county"><option value="">Select county</option>${['Baringo','Bomet','Bungoma','Busia','Elgeyo-Marakwet','Embu','Garissa','Homa Bay','Isiolo','Kajiado','Kakamega','Kericho','Kiambu','Kilifi','Kirinyaga','Kisii','Kisumu','Kitui','Kwale','Laikipia','Lamu','Machakos','Makueni','Mandera','Marsabit','Meru','Migori','Mombasa','Murang’a','Nairobi','Nakuru','Nandi','Narok','Nyamira','Nyandarua','Nyeri','Samburu','Siaya','Taita-Taveta','Tana River','Tharaka-Nithi','Trans Nzoia','Turkana','Uasin Gishu','Vihiga','Wajir','West Pokot'].map(c => `<option ${profile?.county === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}</select></label>
+      <label class="form-field">Preferred job titles<input class="field-control" name="preferred_roles" value="${escapeHtml((profile?.preferred_roles || []).join(', '))}" placeholder="e.g. Nurse, Accountant, Developer"></label>
+      <label class="form-field full">Preferred locations<input class="field-control" name="preferred_locations" value="${escapeHtml((profile?.preferred_locations || []).join(', '))}" placeholder="e.g. Nairobi, Kisumu, Remote"></label>
+      <button class="btn btn-primary" type="submit">Save profile →</button>
+    </form></section>
+    <section class="panel section-space"><div class="panel-head"><div><h2>Upload or replace your CV</h2><p>Accepted: PDF, DOC, DOCX, TXT or RTF · Maximum 10 MB</p></div><span class="tag green">Private storage</span></div>
+      <div class="cv-file-row"><input id="cvFile" type="file" accept=".pdf,.doc,.docx,.txt,.rtf,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"><button id="scanCvBtn" class="btn btn-primary" type="button">Upload & scan with AI</button></div>
+      <label class="checkline" style="margin-top:13px"><input id="cvConsent" type="checkbox"><span>I understand my CV will be processed by the configured AI provider to extract professional skills and create job matches. I have removed unnecessary personal identifiers from the file.</span></label>
+      <div id="cvStatus" class="cv-status">${cv ? `Last scanned ${escapeHtml(fmtDate(profile.cv_scanned_at))}. Upload a new version to refresh your career profile.` : 'No CV has been scanned yet.'}</div>${cv ? '<button id="deleteCvBtn" type="button" class="inline-link" style="color:#bf5c63;margin-top:10px">Remove my CV and AI profile</button>' : ''}
+    </section>
+  </div><div>
+    <section class="panel"><div class="panel-head"><div><h2>AI CV insights</h2><p>Professional details extracted from your CV</p></div><span class="tag purple">AI scan</span></div>
+      ${cv ? `<p class="ai-summary">${escapeHtml(cv.professional_summary || 'No summary was identified.')}</p><div class="section-space"><span class="eyebrow-small">SKILLS IDENTIFIED</span><div class="skills-list">${skills.map(skill => `<span class="skill-pill">${escapeHtml(skill)}</span>`).join('') || '<span class="tag">No skills identified</span>'}</div></div><div class="section-space"><span class="eyebrow-small">ROLE TITLES</span><div class="skills-list">${(cv.job_titles || []).map(x => `<span class="tag">${escapeHtml(x)}</span>`).join('') || '<span class="tag">Not stated</span>'}</div></div><div class="section-space"><span class="eyebrow-small">EDUCATION</span><p class="ai-summary">${escapeHtml((cv.education || []).join(' · ') || 'Not identified')}</p></div><div class="section-space"><span class="eyebrow-small">EXPERIENCE</span><p class="ai-summary">${Number(cv.experience_years || 0)} years identified · ${escapeHtml(cv.seniority || 'Seniority not stated')}</p></div>` : emptyState('No CV insights yet','Upload a recent CV to see the skills and experience identified by the AI.')}
+    </section>
+    <section class="panel section-space"><div class="panel-head"><div><h2>Account & privacy</h2><p>${escapeHtml(currentUser?.email || '')}</p></div></div><p class="ai-summary">Your CV remains in private storage. KaziMatch does not publish it to employers. Review the privacy and AI-use notice before uploading a new file.</p><button class="inline-link" data-static="privacy">Read privacy & AI notice →</button></section>
+  </div></div>`;
+}
+function renderConnections() {
+  if (!activePremium()) return `<div class="premium-hero"><span class="eyebrow">YOUR NETWORK, EXPANDED</span><h2>Good opportunities often start with a conversation.</h2><p>Special Connections brings together curated recruiters, employers and industry professionals. Premium gives you access to the contact details of participating connections.</p><button class="btn" data-open-premium>Unlock Special Connections · $15 / 30 days →</button></div><div class="premium-lock"><div class="lock-icon">◎</div><h3>Special Connections is a Premium feature</h3><p>Upgrade to explore verified and curated professional contacts listed by the KaziMatch team. Contact details are shown only after active payment confirmation.</p><button class="btn btn-primary" data-open-premium>Get Premium access</button></div>`;
+  return `<div class="page-heading"><div><span class="eyebrow">YOUR PROFESSIONAL NETWORK</span><h1>Special connections</h1><p>Reach out respectfully. An introduction does not guarantee employment.</p></div><span class="tag gold">PLUS ACTIVE</span></div><div id="connectionsArea"><div class="empty-state">Loading your connections…</div></div>`;
+}
+function renderNotifications() {
+  return `<div class="page-heading"><div><span class="eyebrow">STAY UP TO DATE</span><h1>Notifications</h1><p>Job matches, opening dates and application deadlines.</p></div><button id="markAllRead" class="btn btn-outline">Mark all as read</button></div>
+  ${notifications.length ? notifications.map(note => `<article class="notification-item ${note.read_at ? '' : 'unread'}"><span class="notice-dot" style="${note.read_at ? 'background:#cdd5df' : ''}"></span><div style="flex:1"><h3>${escapeHtml(note.title)}</h3><p>${escapeHtml(note.body)}</p><time>${escapeHtml(timeAgo(note.created_at))}</time></div>${!note.read_at ? `<button class="inline-link" data-mark-read="${escapeHtml(note.id)}">Mark read</button>` : ''}</article>`).join('') : emptyState('All quiet for now','When a relevant role appears or a matched opportunity changes status, you will see it here.')}`;
+}
+function renderPremium() {
+  return `<div class="premium-hero"><span class="eyebrow">KAZIMATCH PLUS</span><h2>Build connections that move your career forward.</h2><p>Special Connections gives members access to curated recruiter, employer and industry contact listings. Reach out with a clear, professional introduction and your best application materials.</p><button class="btn" data-open-premium>${activePremium() ? 'View membership details' : 'Unlock Premium for $15 →'}</button></div>
+  <div class="connection-grid"><div class="panel"><div class="stat-ico">◎</div><h3 style="font:800 14px Manrope">Special Connections</h3><p class="ai-summary">Contact details for participating recruiters, employers and industry professionals curated by the KaziMatch team.</p></div><div class="panel"><div class="stat-ico">✦</div><h3 style="font:800 14px Manrope">Professional visibility</h3><p class="ai-summary">Guidance on how to introduce yourself and follow up professionally with listed contacts.</p></div></div>
+  <div class="panel section-space"><div class="panel-head"><div><h2>Membership</h2><p>One simple package</p></div><span class="tag gold">$15 / 30 days</span></div>${activePremium() ? `<p class="ai-summary">Your Premium membership is active until <strong>${escapeHtml(fmtDate(profile.premium_until))}</strong>.</p>` : '<p class="ai-summary">Your membership starts after IntaSend confirms your payment. Payment redirection alone does not activate Premium.</p>'}<button class="btn btn-primary" data-open-premium>${activePremium() ? 'Membership active' : 'Continue to payment →'}</button></div>`;
+}
+function renderPage() {
+  const content = $('#pageContent');
+  if (!content) return;
+  if (currentPage === 'dashboard') content.innerHTML = renderDashboard();
+  else if (currentPage === 'jobs') content.innerHTML = renderJobsPage('all');
+  else if (currentPage === 'matches') content.innerHTML = renderMatches();
+  else if (currentPage === 'upcoming') content.innerHTML = renderJobsPage('upcoming');
+  else if (currentPage === 'closed') content.innerHTML = renderJobsPage('closed');
+  else if (currentPage === 'profile') content.innerHTML = renderProfile();
+  else if (currentPage === 'connections') content.innerHTML = renderConnections();
+  else if (currentPage === 'notifications') content.innerHTML = renderNotifications();
+  else if (currentPage === 'premium') content.innerHTML = renderPremium();
+  if (currentPage === 'jobs' || currentPage === 'upcoming' || currentPage === 'closed') initJobFilters();
+  if (currentPage === 'profile') initProfileForm();
+  if (currentPage === 'jobs' && isAdmin) initAdminForm();
+  if (currentPage === 'connections' && activePremium()) loadConnections();
+}
+function initJobFilters() {
+  const search = $('#jobSearch'), county = $('#countyFilter'), status = $('#statusFilter'), result = $('#jobResults');
+  if (!search || !result) return;
+  const selectedStatus = currentPage === 'upcoming' ? 'upcoming' : currentPage === 'closed' ? 'closed' : 'all';
+  if (status) status.value = selectedStatus;
+  const update = () => {
+    const query = search.value.trim().toLowerCase(); const countyVal = county.value.toLowerCase(); const statusVal = status.value;
+    const filtered = allJobs.filter(job => {
+      const text = [job.title, job.company, job.location, job.county, job.category, job.description].join(' ').toLowerCase();
+      return (!query || text.includes(query)) && (!countyVal || (job.county || '').toLowerCase() === countyVal) && (statusVal === 'all' || job.status === statusVal);
+    });
+    result.innerHTML = filtered.length ? filtered.map(job => jobCard(job)).join('') : emptyState('No jobs match these filters','Try a different title, keyword, county or status.');
+  };
+  search.addEventListener('input', update); county.addEventListener('change', update); status.addEventListener('change', update);
+}
+function initProfileForm() {
+  $('#profileForm')?.addEventListener('submit', async event => {
+    event.preventDefault(); const data = new FormData(event.currentTarget);
+    try {
+      const saved = await api('/api/profile', { method: 'POST', body: {
+        first_name: data.get('first_name'), last_name: data.get('last_name'), county: data.get('county'),
+        preferred_roles: String(data.get('preferred_roles') || '').split(',').map(x => x.trim()).filter(Boolean),
+        preferred_locations: String(data.get('preferred_locations') || '').split(',').map(x => x.trim()).filter(Boolean)
+      } });
+      profile = { ...profile, ...saved.profile }; syncUserLabels(); toast('Your profile has been saved.'); renderPage();
+    } catch (error) { toast(error.message, true); }
+  });
+  $('#scanCvBtn')?.addEventListener('click', scanCv);
+  $('#deleteCvBtn')?.addEventListener('click', deleteCv);
+}
+async function scanCv() {
+  const file = $('#cvFile')?.files?.[0];
+  if (!file) return toast('Choose a CV file first.', true);
+  if (file.size > 10 * 1024 * 1024) return toast('Your CV must be 10 MB or smaller.', true);
+  if (!$('#cvConsent').checked) return toast('Please confirm the CV processing consent before uploading.', true);
+  const allowed = /\.(pdf|doc|docx|txt|rtf)$/i.test(file.name);
+  if (!allowed) return toast('Upload a PDF, DOC, DOCX, TXT or RTF file.', true);
+  const button = $('#scanCvBtn'); const status = $('#cvStatus');
+  button.disabled = true; button.textContent = 'Uploading & scanning…'; status.textContent = 'Uploading to your private CV folder. AI scanning may take a short moment.';
+  try {
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-100);
+    const storagePath = `${currentUser.id}/${Date.now()}_${safeName}`;
+    const { error: uploadError } = await supabase.storage.from('cvs').upload(storagePath, file, { upsert: false, contentType: file.type || 'application/octet-stream' });
+    if (uploadError) throw new Error(uploadError.message || 'CV upload failed. Check the private bucket and storage policies.');
+    const result = await api('/api/analyze-cv', { method: 'POST', body: { storage_path: storagePath } });
+    profile = { ...profile, cv_path: storagePath, cv_profile: result.profile, cv_scanned_at: new Date().toISOString() };
+    toast('CV scanned successfully.');
+    await loadMatches(); await loadNotifications(true); renderPage();
+    if (currentPage !== 'matches') toast('CV scanned. Open AI matches and generate your shortlist.');
+  } catch (error) { status.textContent = error.message; toast(error.message, true); }
+  finally { button.disabled = false; button.textContent = 'Upload & scan with AI'; }
+}
+
+async function deleteCv() {
+  if (!confirm('Remove your stored CV, extracted AI profile and saved job matches? This cannot be undone.')) return;
+  try {
+    await api('/api/delete-cv', { method: 'POST', body: {} });
+    profile = { ...profile, cv_path: null, cv_profile: null, cv_scanned_at: null };
+    matches = [];
+    toast('Your CV and AI profile have been removed.');
+    renderPage();
+  } catch (error) { toast(error.message, true); }
+}
+
+async function runAIMatches(button) {
+  if (!profile?.cv_profile) { toast('Upload and scan your CV first.', true); return navTo('profile'); }
+  const old = button?.innerHTML; if (button) { button.disabled = true; button.textContent = 'Comparing jobs…'; }
+  try {
+    const result = await api('/api/match-jobs', { method: 'POST', body: {} });
+    matches = result.matches || [];
+    await loadNotifications(true);
+    toast(result.message || `Found ${matches.length} relevant matches.`);
+    renderPage();
+  } catch (error) { toast(error.message, true); }
+  finally { if (button?.isConnected) { button.disabled = false; button.innerHTML = old || '✳ Refresh AI matches'; } }
+}
+async function loadConnections() {
+  const container = $('#connectionsArea'); if (!container) return;
+  try {
+    const result = await api('/api/connections'); const data = result.connections || [];
+    container.innerHTML = data.length ? `<div class="connection-grid">${data.map(item => `<article class="connection-card"><span class="eyebrow-small">${escapeHtml(item.industry || 'PROFESSIONAL CONTACT')}</span><h3>${escapeHtml(item.name)}</h3><div class="match-company">${escapeHtml(item.role || '')} · ${escapeHtml(item.organization || '')}</div><p>${escapeHtml(item.description || 'A curated professional contact on KaziMatch.')}</p><div class="connection-contact">${item.contact_name ? `<strong>${escapeHtml(item.contact_name)}</strong>` : ''}${item.county ? `<span>${escapeHtml(item.county)}</span>` : ''}${item.contact_email ? `<a href="mailto:${escapeHtml(item.contact_email)}">✉ ${escapeHtml(item.contact_email)}</a>` : ''}${item.contact_phone ? `<a href="tel:${escapeHtml(item.contact_phone)}">☎ ${escapeHtml(item.contact_phone)}</a>` : ''}${item.linkedin_url ? `<a href="${escapeHtml(safeUrl(item.linkedin_url))}" target="_blank" rel="noopener noreferrer">LinkedIn profile ↗</a>` : ''}</div></article>`).join('')}</div>` : emptyState('Your network is growing','No connections have been published yet. The KaziMatch administrator will add curated contacts as partnerships become available.');
+  } catch (error) { container.innerHTML = `<div class="premium-lock"><h3>Could not load connections</h3><p>${escapeHtml(error.message)}</p></div>`; }
+}
+async function markNotification(id) {
+  try { await api('/api/notifications', { method: 'PATCH', body: id === 'all' ? {} : { id } }); await loadNotifications(true); renderPage(); }
+  catch (error) { toast(error.message, true); }
+}
+function openPremiumModal() { if (activePremium()) { navTo('connections'); return; } $('#paymentModal').classList.remove('hidden'); }
+$('#checkoutBtn').addEventListener('click', async () => {
+  const button = $('#checkoutBtn'); button.disabled = true; button.textContent = 'Creating secure checkout…';
+  try { const result = await api('/api/create-checkout', { method: 'POST', body: {} }); location.href = result.checkout_url; }
+  catch (error) { toast(error.message, true); button.disabled = false; button.innerHTML = 'Continue to secure payment <span>→</span>'; }
+});
+function showJobDetail(id) {
+  const job = allJobs.find(item => item.id === id); if (!job) return;
+  const application = safeUrl(job.application_url || job.source_url);
+  const box = document.createElement('div'); box.className = 'modal'; box.innerHTML = `<div class="modal-card modal-wide"><button class="modal-close" aria-label="Close">×</button><span class="eyebrow">${escapeHtml(job.company || 'EMPLOYER')}</span><h2>${escapeHtml(job.title)}</h2><div class="job-meta">${statusTag(job.status)}<span class="tag">${escapeHtml(job.location || job.county || 'Kenya')}</span><span class="tag">${escapeHtml(job.employment_type || 'Not specified')}</span></div><p>${escapeHtml(job.description || 'No full description was supplied. Follow the employer link for complete requirements.')}</p><p class="ai-summary"><strong>Salary:</strong> ${escapeHtml(formatSalary(job))}<br><strong>Deadline:</strong> ${escapeHtml(fmtDate(job.deadline))}<br><strong>Source:</strong> ${escapeHtml(job.source_name || 'Employer')}</p>${application !== '#' && job.status !== 'closed' ? `<a class="btn btn-primary" href="${escapeHtml(application)}" target="_blank" rel="noopener noreferrer">Open application page ↗</a>` : '<span class="tag red">This opportunity is concluded or has no valid application link</span>'}<p class="fine-print">Verify the opportunity with the employer. KaziMatch does not collect application fees on behalf of employers.</p></div>`;
+  document.body.appendChild(box); box.addEventListener('click', event => { if (event.target === box || event.target.closest('.modal-close')) box.remove(); });
+}
+function initAdminForm() {
+  $('#adminJobForm')?.addEventListener('submit', async event => {
+    event.preventDefault(); const data = Object.fromEntries(new FormData(event.currentTarget).entries());
+    try { await api('/api/admin-jobs', { method: 'POST', body: data }); toast('Job listing published.'); await loadJobs(); renderPage(); }
+    catch (error) { toast(error.message, true); }
+  });
+}
+
+async function boot() {
+  if (!isConfigured) {
+    $('#configWarning').classList.remove('hidden');
+    $('#configWarning').innerHTML = 'Setup required: edit the <strong>KAZIMATCH_CONFIG</strong> values near the top of this HTML file and add your Supabase project URL and anon/publishable key. Then run the SQL setup in <strong>supabase/schema.sql</strong>.';
+    $('#authSubmit').disabled = true;
+    return;
+  }
+  supabase = createClient(config.SUPABASE_URL, config.SUPABASE_ANON_KEY);
+  const { data } = await supabase.auth.getSession();
+  await onSession(data.session?.user || null);
+  supabase.auth.onAuthStateChange(async (_event, session) => { await onSession(session?.user || null); });
+  setInterval(() => { if (currentUser) loadNotifications(false); }, 60000);
+}
+setAuthMode('signin');
+boot().catch(error => { console.error(error); toast('KaziMatch could not start. Check Supabase configuration.', true); });
+
+  </script>
+</body>
+</html>
